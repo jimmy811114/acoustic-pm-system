@@ -3,56 +3,75 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>聲學建築專案管理系統 - Pro Demo</title>
+    <title>聲學建築專案管理系統 - Pro Enterprise Demo</title>
     <script src="https://cdn.tailwindcss.com"></script>
     <script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.x.x/dist/cdn.min.js"></script>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
     <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
     <style>
         @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap');
-        body { font-family: 'Inter', 'PingFang TC', sans-serif; }
+        body { font-family: 'Inter', 'PingFang TC', sans-serif; letter-spacing: -0.01em; }
         .sidebar-item { cursor: pointer; }
         .sidebar-item:hover { background: rgba(59, 130, 246, 0.1); color: #3b82f6; }
-        .sidebar-item.active { background: #3b82f6; color: white; }
+        .sidebar-item.active { background: #3b82f6; color: white; box-shadow: 0 4px 12px rgba(59, 130, 246, 0.3); }
+        .stat-card { transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1); }
+        .stat-card:hover { transform: translateY(-5px); box-shadow: 0 12px 20px rgba(0,0,0,0.05); }
+        ::-webkit-scrollbar { width: 6px; }
+        ::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 10px; }
     </style>
 </head>
-<body class="bg-slate-100 h-screen flex overflow-hidden" x-data="{ activeTab: 'dashboard' }">
+<body class="bg-slate-50 h-screen flex overflow-hidden" x-data="{ activeTab: 'dashboard' }">
 
     <!-- Sidebar -->
-    <aside class="w-72 bg-white border-r border-slate-200 flex flex-col shadow-lg z-10">
-        <div class="p-8 border-b border-slate-100 text-center">
-            <div class="bg-blue-600 w-12 h-12 rounded-xl flex items-center justify-center text-white text-2xl mx-auto mb-3 shadow-blue-200 shadow-lg">
-                <i class="fas fa-wave-square"></i>
+    <aside class="w-72 bg-white border-r border-slate-200 flex flex-col shadow-xl z-20">
+        <div class="p-8 border-b border-slate-100">
+            <div class="flex items-center space-x-3 mb-2">
+                <div class="bg-blue-600 w-10 h-10 rounded-lg flex items-center justify-center text-white text-xl shadow-lg">
+                    <i class="fas fa-layer-group"></i>
+                </div>
+                <span class="text-xl font-black text-slate-800 tracking-tighter">AcousticFlow</span>
             </div>
-            <h1 class="text-xl font-bold text-slate-800 tracking-tight">聲學專案專家</h1>
-            <p class="text-xs text-slate-400 mt-1 uppercase tracking-widest">Acoustic PM Pro</p>
+            <p class="text-[10px] text-slate-400 font-bold uppercase tracking-[0.2em]">Enterprise Solution</p>
         </div>
         
         <nav class="flex-grow p-6 space-y-1 overflow-y-auto">
-            <p class="text-[10px] font-bold text-slate-400 uppercase mb-4 tracking-widest ml-2">主選單</p>
+            <p class="text-[10px] font-bold text-slate-400 uppercase mb-4 tracking-widest ml-2">管理核心</p>
             <div @click="activeTab = 'dashboard'" :class="activeTab === 'dashboard' ? 'active' : ''" class="sidebar-item flex items-center p-3 rounded-xl transition duration-200 text-slate-500">
-                <i class="fas fa-th-large mr-4 opacity-70"></i> <span class="font-semibold">總覽儀表板</span>
+                <i class="fas fa-chart-pie mr-4 opacity-70 w-5"></i> <span class="font-semibold">智能儀表板</span>
             </div>
             <div @click="activeTab = 'projects'" :class="activeTab === 'projects' ? 'active' : ''" class="sidebar-item flex items-center p-3 rounded-xl transition duration-200 text-slate-500">
-                <i class="fas fa-project-diagram mr-4 opacity-70"></i> <span class="font-semibold">工程專案管理</span>
+                <i class="fas fa-diagram-project mr-4 opacity-70 w-5"></i> <span class="font-semibold">專案生命週期</span>
             </div>
             <div @click="activeTab = 'inventory'" :class="activeTab === 'inventory' ? 'active' : ''" class="sidebar-item flex items-center p-3 rounded-xl transition duration-200 text-slate-500">
-                <i class="fas fa-boxes-stacked mr-4 opacity-70"></i> <span class="font-semibold">隔音料件庫存</span>
+                <i class="fas fa-warehouse mr-4 opacity-70 w-5"></i> <span class="font-semibold">資產與料件</span>
             </div>
             <div @click="activeTab = 'engineers'" :class="activeTab === 'engineers' ? 'active' : ''" class="sidebar-item flex items-center p-3 rounded-xl transition duration-200 text-slate-500">
-                <i class="fas fa-user-gear mr-4 opacity-70"></i> <span class="font-semibold">工程師調度</span>
+                <i class="fas fa-hard-hat mr-4 opacity-70 w-5"></i> <span class="font-semibold">人力資源調度</span>
             </div>
             
             <div class="pt-8">
-                <p class="text-[10px] font-bold text-slate-400 uppercase mb-4 tracking-widest ml-2">分析與報告</p>
+                <p class="text-[10px] font-bold text-slate-400 uppercase mb-4 tracking-widest ml-2">財務與合規</p>
                 <div @click="activeTab = 'quotation'" :class="activeTab === 'quotation' ? 'active' : ''" class="sidebar-item flex items-center p-3 rounded-xl transition duration-200 text-slate-500">
-                    <i class="fas fa-file-invoice-dollar mr-4 opacity-70"></i> <span class="font-semibold">材料報價系統</span>
+                    <i class="fas fa-file-invoice-dollar mr-4 opacity-70 w-5"></i> <span class="font-semibold">自動報價引擎</span>
+                </div>
+                <div class="sidebar-item flex items-center p-3 rounded-xl transition duration-200 text-slate-500 opacity-50 cursor-not-allowed">
+                    <i class="fas fa-shield-halved mr-4 opacity-70 w-5"></i> <span class="font-semibold">聲學標準稽核</span>
                 </div>
             </div>
         </nav>
 
-        <div class="p-6 border-t border-slate-100 bg-slate-50">
-            <div class="flex items-center text-sm font-bold text-slate-700">管理者 Jimmy Yang</div>
+        <div class="p-6 border-t border-slate-100 bg-slate-50/50">
+            <div class="flex items-center">
+                <div class="w-10 h-10 rounded-full border-2 border-white shadow-sm overflow-hidden mr-3">
+                    <img src="https://ui-avatars.com/api/?name=Jimmy+Yang&background=0D8ABC&color=fff" alt="User">
+                </div>
+                <div>
+                    <p class="text-xs font-bold text-slate-700">Jimmy Yang</p>
+                    <div class="flex items-center text-[10px] text-green-500 font-bold uppercase">
+                        <span class="w-1.5 h-1.5 rounded-full bg-green-500 mr-1.5 animate-pulse"></span> 在線
+                    </div>
+                </div>
+            </div>
         </div>
     </aside>
 
@@ -60,156 +79,404 @@
     <main class="flex-grow flex flex-col overflow-hidden">
         
         <!-- Header -->
-        <header class="h-20 bg-white border-b border-slate-200 flex items-center justify-between px-10 flex-shrink-0">
-            <h2 class="text-xl font-bold text-slate-800" x-text="activeTab.charAt(0).toUpperCase() + activeTab.slice(1)"></h2>
-            <div class="flex items-center space-x-4">
-                <span class="bg-blue-100 text-blue-700 px-3 py-1 rounded-lg text-xs font-bold">DEMO 預覽模式</span>
+        <header class="h-20 bg-white border-b border-slate-200 flex items-center justify-between px-10 flex-shrink-0 z-10">
+            <div>
+                <h2 class="text-xl font-black text-slate-800" x-show="activeTab === 'dashboard'">數據決策中心</h2>
+                <h2 class="text-xl font-black text-slate-800" x-show="activeTab !== 'dashboard'" x-text="activeTab.toUpperCase()"></h2>
+            </div>
+            <div class="flex items-center space-x-6">
+                <div class="text-right">
+                    <p class="text-[10px] font-bold text-slate-400 uppercase">今日天氣預報</p>
+                    <p class="text-sm font-bold text-slate-700"><i class="fas fa-cloud-rain mr-1 text-blue-400"></i> 新店 17°C</p>
+                </div>
+                <div class="h-8 w-px bg-slate-200"></div>
+                <button class="bg-slate-900 text-white px-6 py-2.5 rounded-xl font-bold text-sm shadow-xl shadow-slate-200 hover:bg-black transition">
+                    快速建立報表
+                </button>
             </div>
         </header>
 
         <!-- Content Area -->
-        <div class="flex-grow p-10 overflow-y-auto">
+        <div class="flex-grow p-8 overflow-y-auto">
             
             <!-- Dashboard Tab -->
-            <div x-show="activeTab === 'dashboard'" class="space-y-8">
-                <div class="grid grid-cols-4 gap-6">
-                    <div class="bg-white p-6 rounded-3xl shadow-sm border border-slate-100">
-                        <div class="text-slate-400 text-sm">進行中工程</div>
-                        <div class="text-2xl font-bold">14</div>
+            <div x-show="activeTab === 'dashboard'" class="space-y-8 animate-in fade-in duration-500">
+                
+                <!-- KPI Section -->
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+                    <div class="stat-card bg-white p-6 rounded-[2rem] shadow-sm border border-slate-100">
+                        <p class="text-xs font-bold text-slate-400 uppercase tracking-wider">進行中工程總數</p>
+                        <div class="flex items-end justify-between mt-2">
+                            <h3 class="text-3xl font-black text-slate-800">14</h3>
+                            <span class="text-xs font-bold text-blue-600 bg-blue-50 px-2 py-1 rounded-lg">較上月 +2</span>
+                        </div>
+                        <div class="w-full bg-slate-100 h-1.5 rounded-full mt-4"><div class="bg-blue-500 h-full w-[70%] rounded-full"></div></div>
                     </div>
-                    <div class="bg-white p-6 rounded-3xl shadow-sm border border-slate-100">
-                        <div class="text-slate-400 text-sm">庫存警報</div>
-                        <div class="text-2xl font-bold text-red-500">8</div>
+                    <div class="stat-card bg-white p-6 rounded-[2rem] shadow-sm border border-slate-100">
+                        <p class="text-xs font-bold text-slate-400 uppercase tracking-wider">本季簽約營收</p>
+                        <div class="flex items-end justify-between mt-2">
+                            <h3 class="text-3xl font-black text-slate-800">$2.4M</h3>
+                            <span class="text-xs font-bold text-green-600 bg-green-50 px-2 py-1 rounded-lg">85% 達成率</span>
+                        </div>
+                        <div class="w-full bg-slate-100 h-1.5 rounded-full mt-4"><div class="bg-green-500 h-full w-[85%] rounded-full"></div></div>
                     </div>
-                    <div class="bg-white p-6 rounded-3xl shadow-sm border border-slate-100">
-                        <div class="text-slate-400 text-sm">在場工程師</div>
-                        <div class="text-2xl font-bold text-orange-500">22</div>
+                    <div class="stat-card bg-white p-6 rounded-[2rem] shadow-sm border border-slate-100">
+                        <p class="text-xs font-bold text-slate-400 uppercase tracking-wider">在庫物料市值</p>
+                        <div class="flex items-end justify-between mt-2">
+                            <h3 class="text-3xl font-black text-slate-800">$485K</h3>
+                            <span class="text-xs font-bold text-red-600 bg-red-50 px-2 py-1 rounded-lg">8 筆低庫存</span>
+                        </div>
+                        <div class="w-full bg-slate-100 h-1.5 rounded-full mt-4"><div class="bg-red-500 h-full w-[40%] rounded-full"></div></div>
                     </div>
-                    <div class="bg-white p-6 rounded-3xl shadow-sm border border-slate-100">
-                        <div class="text-slate-400 text-sm">專案總額</div>
-                        <div class="text-2xl font-bold">$8.4M</div>
+                    <div class="stat-card bg-white p-6 rounded-[2rem] shadow-sm border border-slate-100">
+                        <p class="text-xs font-bold text-slate-400 uppercase tracking-wider">工安零事故紀錄</p>
+                        <div class="flex items-end justify-between mt-2">
+                            <h3 class="text-3xl font-black text-slate-800">412 <span class="text-sm font-normal">天</span></h3>
+                            <i class="fas fa-shield-heart text-green-400 text-2xl"></i>
+                        </div>
+                        <div class="w-full bg-slate-100 h-1.5 rounded-full mt-4"><div class="bg-emerald-400 h-full w-full rounded-full"></div></div>
                     </div>
                 </div>
-                <div class="bg-white rounded-3xl p-8 shadow-sm">
-                    <h3 class="font-bold mb-4">專案進度即時監控</h3>
-                    <div class="space-y-6">
-                        <div>
-                            <div class="flex justify-between text-sm mb-2"><span>新光醫院 聽力室</span> <span class="font-bold">82%</span></div>
-                            <div class="w-full bg-slate-100 h-2 rounded-full overflow-hidden"><div class="bg-blue-500 h-full w-[82%]"></div></div>
+
+                <!-- Main Analytics Section -->
+                <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+                    <!-- Revenue Chart -->
+                    <div class="lg:col-span-2 bg-white p-8 rounded-[2.5rem] shadow-sm border border-slate-100">
+                        <div class="flex justify-between items-center mb-8">
+                            <div>
+                                <h3 class="text-lg font-black text-slate-800">專案獲利與預算執行趨勢</h3>
+                                <p class="text-xs text-slate-400">數據來自最近 6 個月的工程結案報告</p>
+                            </div>
+                            <div class="flex space-x-2">
+                                <span class="flex items-center text-[10px] font-bold text-slate-500"><span class="w-2 h-2 rounded-full bg-blue-500 mr-1.5"></span> 實際營收</span>
+                                <span class="flex items-center text-[10px] font-bold text-slate-500"><span class="w-2 h-2 rounded-full bg-slate-300 mr-1.5"></span> 預估成本</span>
+                            </div>
                         </div>
-                        <div>
-                            <div class="flex justify-between text-sm mb-2"><span>國立大學 聲學實驗室</span> <span class="font-bold">30%</span></div>
-                            <div class="w-full bg-slate-100 h-2 rounded-full overflow-hidden"><div class="bg-blue-500 h-full w-[30%]"></div></div>
+                        <canvas id="mainChart" height="120"></canvas>
+                    </div>
+                    
+                    <!-- Resource Distribution -->
+                    <div class="bg-white p-8 rounded-[2.5rem] shadow-sm border border-slate-100 flex flex-col">
+                        <h3 class="text-lg font-black text-slate-800 mb-2">人力資源分佈</h3>
+                        <p class="text-xs text-slate-400 mb-8">依據職能類別與派駐狀態</p>
+                        <div class="flex-grow flex items-center justify-center relative">
+                            <canvas id="resourceDoughnut"></canvas>
+                            <div class="absolute text-center">
+                                <p class="text-2xl font-black text-slate-800">22</p>
+                                <p class="text-[10px] font-bold text-slate-400 uppercase">總派駐人數</p>
+                            </div>
                         </div>
+                        <div class="mt-8 grid grid-cols-2 gap-4">
+                            <div class="bg-slate-50 p-3 rounded-2xl">
+                                <p class="text-[10px] font-bold text-slate-400">施工工程師</p>
+                                <p class="text-sm font-black text-slate-700">12 位</p>
+                            </div>
+                            <div class="bg-slate-50 p-3 rounded-2xl">
+                                <p class="text-[10px] font-bold text-slate-400">量測與驗收</p>
+                                <p class="text-sm font-black text-slate-700">6 位</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Bottom Row: Milestones & Alerts -->
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+                    <!-- Project Milestones -->
+                    <div class="bg-white p-8 rounded-[2.5rem] shadow-sm border border-slate-100">
+                        <h3 class="text-lg font-black text-slate-800 mb-6">工程重要里程碑 (Timeline)</h3>
+                        <div class="space-y-6 relative before:absolute before:left-[11px] before:top-2 before:bottom-2 before:w-0.5 before:bg-slate-100">
+                            <div class="flex items-start relative pl-8">
+                                <div class="absolute left-0 w-6 h-6 rounded-full bg-blue-100 border-4 border-white shadow-sm flex items-center justify-center z-10 text-[8px] text-blue-600">1</div>
+                                <div class="flex-grow">
+                                    <p class="text-xs font-bold text-slate-400">2026-02-01</p>
+                                    <p class="text-sm font-bold text-slate-700">新光醫院 聽力室隔音測試 (Final Test)</p>
+                                </div>
+                                <span class="text-[10px] font-bold text-blue-500 bg-blue-50 px-2 py-1 rounded-lg">即將到來</span>
+                            </div>
+                            <div class="flex items-start relative pl-8">
+                                <div class="absolute left-0 w-6 h-6 rounded-full bg-slate-100 border-4 border-white shadow-sm flex items-center justify-center z-10 text-[8px] text-slate-400">2</div>
+                                <div class="flex-grow text-slate-400">
+                                    <p class="text-xs font-bold">2026-02-10</p>
+                                    <p class="text-sm font-medium">國立大學 聲學實驗室 二期進場</p>
+                                </div>
+                            </div>
+                            <div class="flex items-start relative pl-8">
+                                <div class="absolute left-0 w-6 h-6 rounded-full bg-slate-100 border-4 border-white shadow-sm flex items-center justify-center z-10 text-[8px] text-slate-400">3</div>
+                                <div class="flex-grow text-slate-400">
+                                    <p class="text-xs font-bold">2026-02-25</p>
+                                    <p class="text-sm font-medium">誠品南西 材料驗收完成</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Material Usage Insight -->
+                    <div class="bg-slate-900 text-white p-8 rounded-[2.5rem] shadow-2xl relative overflow-hidden">
+                        <div class="absolute top-0 right-0 p-8 opacity-10 text-8xl"><i class="fas fa-brain"></i></div>
+                        <h3 class="text-lg font-black mb-2 italic">AI 決策建議</h3>
+                        <p class="text-xs text-slate-400 mb-6">根據當前庫存與專案進度分析</p>
+                        <div class="bg-white/10 p-5 rounded-3xl border border-white/10 backdrop-blur-sm">
+                            <ul class="space-y-4 text-sm">
+                                <li class="flex items-start">
+                                    <i class="fas fa-circle-exclamation text-yellow-400 mt-1 mr-3"></i>
+                                    <span><strong>材料預警：</strong> 「高密度隔音棉」消耗速度快於預期，建議針對 2 月中旬專案提前向廠商訂購 200 單位。</span>
+                                </li>
+                                <li class="flex items-start">
+                                    <i class="fas fa-check-circle text-green-400 mt-1 mr-3"></i>
+                                    <span><strong>效率優化：</strong> 台北歌劇院進度超前 5%，可考慮將 2 位工程師於下週轉調至國立大學專案支援。</span>
+                                </li>
+                            </ul>
+                        </div>
+                        <button class="mt-6 text-xs font-bold text-blue-400 hover:text-white transition">查看完整分析報告 &rarr;</button>
                     </div>
                 </div>
             </div>
 
             <!-- Projects Tab -->
-            <div x-show="activeTab === 'projects'" class="bg-white rounded-3xl shadow-sm overflow-hidden">
-                <div class="p-6 border-b flex justify-between items-center">
-                    <h3 class="font-bold">所有工程專案</h3>
-                    <button class="bg-blue-600 text-white px-4 py-2 rounded-lg text-sm">+ 新增工程</button>
+            <div x-show="activeTab === 'projects'" class="bg-white rounded-3xl shadow-sm overflow-hidden border border-slate-100">
+                <div class="p-8 border-b flex justify-between items-center">
+                    <div>
+                        <h3 class="text-lg font-black text-slate-800">專案生命週期管理</h3>
+                        <p class="text-xs text-slate-400">追蹤從提案到完工的每一個環節</p>
+                    </div>
+                    <button class="bg-blue-600 text-white px-6 py-2.5 rounded-xl font-bold text-sm shadow-lg shadow-blue-100 hover:bg-blue-700 transition">建立新工程</button>
                 </div>
                 <table class="w-full text-left">
-                    <thead class="bg-slate-50 text-slate-400 text-xs uppercase font-bold">
+                    <thead class="bg-slate-50 text-slate-400 text-[10px] uppercase font-black tracking-widest">
                         <tr>
-                            <th class="px-6 py-4">專案名稱</th>
-                            <th class="px-6 py-4">類型</th>
-                            <th class="px-6 py-4">主辦工程師</th>
-                            <th class="px-6 py-4">狀態</th>
+                            <th class="px-8 py-4">專案名稱 / 合約編號</th>
+                            <th class="px-8 py-4">建築類型</th>
+                            <th class="px-8 py-4">專案負責人</th>
+                            <th class="px-8 py-4">工程狀態</th>
+                            <th class="px-8 py-4">操作</th>
                         </tr>
                     </thead>
-                    <tbody class="divide-y text-sm">
-                        <tr>
-                            <td class="px-6 py-4 font-bold">台北大巨蛋 隔音牆體工程</td>
-                            <td class="px-6 py-4">大型體育館</td>
-                            <td class="px-6 py-4 text-blue-600">王大明</td>
-                            <td class="px-6 py-4"><span class="bg-green-100 text-green-700 px-3 py-1 rounded-full text-xs">施工中</span></td>
+                    <tbody class="divide-y divide-slate-50 text-sm">
+                        <tr class="hover:bg-slate-50/50 transition">
+                            <td class="px-8 py-6">
+                                <p class="font-bold text-slate-800">台北大巨蛋 隔音牆體工程</p>
+                                <p class="text-[10px] text-slate-400">#AC-2026-001</p>
+                            </td>
+                            <td class="px-8 py-6 text-slate-500 font-medium">大型體育館</td>
+                            <td class="px-8 py-6">
+                                <div class="flex items-center"><div class="w-6 h-6 rounded-full bg-blue-100 text-blue-600 text-[10px] flex items-center justify-center font-bold mr-2">王</div> 王大明</div>
+                            </td>
+                            <td class="px-8 py-6"><span class="bg-green-50 text-green-600 px-3 py-1 rounded-lg text-xs font-bold border border-green-100">施工階段</span></td>
+                            <td class="px-8 py-6 text-slate-400"><button class="hover:text-blue-600"><i class="fas fa-ellipsis-h"></i></button></td>
                         </tr>
-                        <tr>
-                            <td class="px-6 py-4 font-bold">誠品南西 聲學擴散板</td>
-                            <td class="px-6 py-4">商業空間</td>
-                            <td class="px-6 py-4 text-blue-600">李小華</td>
-                            <td class="px-6 py-4"><span class="bg-yellow-100 text-yellow-700 px-3 py-1 rounded-full text-xs">材料確認</span></td>
+                        <tr class="hover:bg-slate-50/50 transition">
+                            <td class="px-8 py-6">
+                                <p class="font-bold text-slate-800">誠品南西 聲學擴散板</p>
+                                <p class="text-[10px] text-slate-400">#AC-2026-004</p>
+                            </td>
+                            <td class="px-8 py-6 text-slate-500 font-medium">商業百貨</td>
+                            <td class="px-8 py-6">
+                                <div class="flex items-center"><div class="w-6 h-6 rounded-full bg-purple-100 text-purple-600 text-[10px] flex items-center justify-center font-bold mr-2">李</div> 李小華</div>
+                            </td>
+                            <td class="px-8 py-6"><span class="bg-yellow-50 text-yellow-600 px-3 py-1 rounded-lg text-xs font-bold border border-yellow-100">材料確認</span></td>
+                            <td class="px-8 py-6 text-slate-400"><button class="hover:text-blue-600"><i class="fas fa-ellipsis-h"></i></button></td>
                         </tr>
                     </tbody>
                 </table>
             </div>
 
             <!-- Inventory Tab -->
-            <div x-show="activeTab === 'inventory'" class="space-y-6">
+            <div x-show="activeTab === 'inventory'" class="space-y-8 animate-in slide-in-from-bottom duration-500">
                 <div class="flex justify-between items-center">
-                    <h3 class="font-bold">隔音材料倉庫實時數據</h3>
-                    <div class="flex space-x-2">
-                        <button class="bg-slate-200 px-4 py-2 rounded-lg text-sm">入庫紀錄</button>
-                        <button class="bg-slate-800 text-white px-4 py-2 rounded-lg text-sm">建立領料單</button>
+                    <div>
+                        <h3 class="text-xl font-black text-slate-800">資產與料件管理</h3>
+                        <p class="text-sm text-slate-400">智慧倉儲與自動補貨系統</p>
+                    </div>
+                    <div class="flex space-x-3">
+                        <button class="bg-white border border-slate-200 px-5 py-2.5 rounded-xl font-bold text-sm text-slate-600 shadow-sm hover:bg-slate-50 transition">匯出庫存報表</button>
+                        <button class="bg-slate-900 text-white px-5 py-2.5 rounded-xl font-bold text-sm shadow-xl shadow-slate-200 hover:bg-black transition">建立領料單</button>
                     </div>
                 </div>
-                <div class="grid grid-cols-3 gap-6">
-                    <div class="bg-white p-6 rounded-2xl border-t-4 border-blue-500 shadow-sm">
-                        <h4 class="text-sm text-slate-400 mb-2">高密度吸音棉</h4>
-                        <div class="text-3xl font-bold">1,240 <span class="text-sm font-normal">m²</span></div>
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                    <div class="bg-white p-8 rounded-[2rem] border-t-8 border-blue-500 shadow-sm">
+                        <div class="flex items-center justify-between mb-4">
+                            <span class="text-[10px] font-black uppercase text-blue-500 tracking-widest">吸音材料</span>
+                            <i class="fas fa-volume-xmark text-slate-200 text-2xl"></i>
+                        </div>
+                        <h4 class="text-sm text-slate-400 font-bold mb-1">高密度吸音棉</h4>
+                        <div class="text-4xl font-black text-slate-800 tracking-tighter">1,240 <span class="text-sm font-normal text-slate-400">m²</span></div>
+                        <p class="text-[10px] text-green-500 font-bold mt-4"><i class="fas fa-arrow-up mr-1"></i> 較上週增加 15%</p>
                     </div>
-                    <div class="bg-white p-6 rounded-2xl border-t-4 border-purple-500 shadow-sm">
-                        <h4 class="text-sm text-slate-400 mb-2">阻尼隔音氈</h4>
-                        <div class="text-3xl font-bold">450 <span class="text-sm font-normal">捲</span></div>
+                    <div class="bg-white p-8 rounded-[2rem] border-t-8 border-purple-500 shadow-sm">
+                        <div class="flex items-center justify-between mb-4">
+                            <span class="text-[10px] font-black uppercase text-purple-500 tracking-widest">隔音材料</span>
+                            <i class="fas fa-door-closed text-slate-200 text-2xl"></i>
+                        </div>
+                        <h4 class="text-sm text-slate-400 font-bold mb-1">阻尼隔音氈</h4>
+                        <div class="text-4xl font-black text-slate-800 tracking-tighter">450 <span class="text-sm font-normal text-slate-400">捲</span></div>
+                        <p class="text-[10px] text-slate-400 font-bold mt-4">目前庫存平穩</p>
                     </div>
-                    <div class="bg-white p-6 rounded-2xl border-t-4 border-red-500 shadow-sm">
-                        <h4 class="text-sm text-slate-400 mb-2">穿孔石膏板</h4>
-                        <div class="text-3xl font-bold text-red-500">12 <span class="text-sm font-normal">片</span></div>
+                    <div class="bg-white p-8 rounded-[2rem] border-t-8 border-red-500 shadow-sm">
+                        <div class="flex items-center justify-between mb-4">
+                            <span class="text-[10px] font-black uppercase text-red-500 tracking-widest">飾面材料</span>
+                            <i class="fas fa-border-all text-slate-200 text-2xl"></i>
+                        </div>
+                        <h4 class="text-sm text-slate-400 font-bold mb-1">穿孔石膏板</h4>
+                        <div class="text-4xl font-black text-red-500 tracking-tighter">12 <span class="text-sm font-normal text-slate-400">片</span></div>
+                        <p class="text-[10px] text-red-500 font-bold mt-4 animate-pulse"><i class="fas fa-warning mr-1"></i> 低於安全水位</p>
                     </div>
                 </div>
             </div>
 
             <!-- Engineers Tab -->
-            <div x-show="activeTab === 'engineers'" class="grid grid-cols-2 gap-8">
-                <div class="bg-white p-8 rounded-3xl shadow-sm">
-                    <h3 class="font-bold mb-6">工程師排班概覽</h3>
+            <div x-show="activeTab === 'engineers'" class="grid grid-cols-1 xl:grid-cols-2 gap-8">
+                <div class="bg-white p-8 rounded-[2.5rem] shadow-sm border border-slate-100">
+                    <h3 class="text-lg font-black text-slate-800 mb-8">工程師人力分佈 (Live)</h3>
                     <div class="space-y-4">
-                        <div class="flex items-center justify-between p-4 bg-slate-50 rounded-2xl">
-                            <div class="flex items-center"><div class="w-10 h-10 rounded-full bg-blue-500 mr-3"></div><span class="font-bold">張小明</span></div>
-                            <span class="text-xs font-bold text-blue-600">施工中 (台北歌劇院)</span>
+                        <div class="flex items-center justify-between p-5 bg-slate-50 rounded-2xl border border-slate-100 hover:border-blue-200 transition">
+                            <div class="flex items-center">
+                                <div class="w-12 h-12 rounded-full bg-blue-500 text-white flex items-center justify-center font-black mr-4 shadow-md shadow-blue-100 text-lg">張</div>
+                                <div>
+                                    <p class="font-bold text-slate-800">張小明</p>
+                                    <p class="text-[10px] text-blue-600 font-black uppercase">Senior Specialist</p>
+                                </div>
+                            </div>
+                            <div class="text-right">
+                                <span class="text-xs font-bold text-slate-700">台北歌劇院</span>
+                                <p class="text-[10px] text-slate-400 mt-1">預計 18:00 完工</p>
+                            </div>
                         </div>
-                        <div class="flex items-center justify-between p-4 bg-slate-50 rounded-2xl">
-                            <div class="flex items-center"><div class="w-10 h-10 rounded-full bg-orange-500 mr-3"></div><span class="font-bold">王美玲</span></div>
-                            <span class="text-xs font-bold text-orange-600">現場勘查</span>
+                        <div class="flex items-center justify-between p-5 bg-slate-50 rounded-2xl border border-slate-100 hover:border-orange-200 transition">
+                            <div class="flex items-center">
+                                <div class="w-12 h-12 rounded-full bg-orange-500 text-white flex items-center justify-center font-black mr-4 shadow-md shadow-orange-100 text-lg">王</div>
+                                <div>
+                                    <p class="font-bold text-slate-800">王美玲</p>
+                                    <p class="text-[10px] text-orange-600 font-black uppercase">Acoustic Auditor</p>
+                                </div>
+                            </div>
+                            <div class="text-right">
+                                <span class="text-xs font-bold text-slate-700">現場勘查中</span>
+                                <p class="text-[10px] text-slate-400 mt-1">新竹錄音室</p>
+                            </div>
                         </div>
                     </div>
                 </div>
-                <div class="bg-slate-800 text-white p-8 rounded-3xl shadow-sm flex flex-col justify-center text-center">
-                    <i class="fas fa-map-location-dot text-4xl mb-4 text-blue-400"></i>
-                    <h3 class="font-bold text-xl mb-2">實時位置追蹤</h3>
-                    <p class="text-slate-400 text-sm">目前有 8 位工程師正在工地現場進行 GPS 打卡。</p>
+                <div class="bg-slate-900 text-white p-10 rounded-[2.5rem] shadow-xl flex flex-col justify-center items-center text-center relative overflow-hidden">
+                    <div class="absolute inset-0 bg-[url('https://www.transparenttextures.com/patterns/carbon-fibre.png')] opacity-20"></div>
+                    <div class="relative z-10">
+                        <i class="fas fa-location-crosshairs text-6xl mb-6 text-blue-400 drop-shadow-[0_0_15px_rgba(96,165,250,0.5)]"></i>
+                        <h3 class="text-2xl font-black mb-4 tracking-tight">實時地理圍欄監控</h3>
+                        <p class="text-slate-400 max-w-sm mb-8">透過手機自動追蹤現場人員位置，確保施工安全與工時記錄自動化。</p>
+                        <button class="bg-white text-slate-900 px-8 py-3 rounded-2xl font-black text-sm hover:scale-105 transition transform">開啟地圖視圖</button>
+                    </div>
                 </div>
             </div>
 
             <!-- Quotation Tab -->
-            <div x-show="activeTab === 'quotation'" class="max-w-2xl mx-auto bg-white p-10 rounded-3xl shadow-xl border border-slate-100">
-                <div class="text-center mb-10">
-                    <h2 class="text-2xl font-black text-slate-800">聲學材料初步報價生成器</h2>
-                    <p class="text-slate-400">輸入施工面積與需求類型</p>
+            <div x-show="activeTab === 'quotation'" class="max-w-3xl mx-auto bg-white p-12 rounded-[3rem] shadow-2xl border border-slate-100 relative">
+                <div class="absolute top-0 right-0 p-10 opacity-5 text-9xl"><i class="fas fa-file-invoice"></i></div>
+                <div class="text-center mb-12 relative z-10">
+                    <h2 class="text-3xl font-black text-slate-800 tracking-tighter">聲學預算估算模組</h2>
+                    <p class="text-slate-400 mt-2">V1.2 智慧演算法</p>
                 </div>
-                <div class="space-y-6">
-                    <div>
-                        <label class="block text-sm font-bold text-slate-700 mb-2">空間類型</label>
-                        <select class="w-full p-3 rounded-xl bg-slate-50 border-none outline-none focus:ring-2 focus:ring-blue-500">
-                            <option>專業錄音室 (高隔音要求)</option>
-                            <option>家庭劇院 (調音優先)</option>
-                            <option>辦公室會議室 (吸音處理)</option>
-                        </select>
+                <div class="space-y-8 relative z-10">
+                    <div class="grid grid-cols-2 gap-6">
+                        <div>
+                            <label class="block text-[10px] font-black uppercase text-slate-400 mb-3 tracking-widest">空間聲學目標</label>
+                            <select class="w-full p-4 rounded-2xl bg-slate-50 border-none outline-none focus:ring-2 focus:ring-blue-500 font-bold text-slate-700 shadow-inner">
+                                <option>錄音室等級 (NR-15)</option>
+                                <option>影廳等級 (NR-25)</option>
+                                <option>一般辦公室 (NR-35)</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label class="block text-[10px] font-black uppercase text-slate-400 mb-3 tracking-widest">施工總面積 (m²)</label>
+                            <input type="number" placeholder="50" class="w-full p-4 rounded-2xl bg-slate-50 border-none outline-none focus:ring-2 focus:ring-blue-500 font-bold text-slate-700 shadow-inner">
+                        </div>
                     </div>
-                    <div>
-                        <label class="block text-sm font-bold text-slate-700 mb-2">施工坪數 (m²)</label>
-                        <input type="number" placeholder="例如: 50" class="w-full p-3 rounded-xl bg-slate-50 border-none outline-none focus:ring-2 focus:ring-blue-500">
+                    <div class="bg-blue-50 p-6 rounded-[2rem] border border-blue-100">
+                        <div class="flex items-center space-x-4">
+                            <i class="fas fa-info-circle text-blue-500 text-xl"></i>
+                            <p class="text-xs text-blue-700 font-medium">系統將根據「隔音 STC」與「吸音 NRC」需求自動演算最佳料件組合。</p>
+                        </div>
                     </div>
-                    <button class="w-full bg-blue-600 text-white py-4 rounded-2xl font-black shadow-lg shadow-blue-200 hover:bg-blue-700 transition">
-                        計算預估成本
+                    <button class="w-full bg-blue-600 text-white py-5 rounded-[1.5rem] font-black text-lg shadow-xl shadow-blue-200 hover:bg-blue-700 hover:scale-[1.02] transition transform active:scale-95">
+                        啟動 AI 精算
                     </button>
                 </div>
             </div>
 
         </div>
     </main>
+
+    <script>
+        // Use a function to re-initialize charts when Alpine tab changes
+        document.addEventListener('alpine:init', () => {
+            Alpine.effect(() => {
+                const tab = Alpine.store('activeTab');
+                // Potential logic to refresh charts if needed
+            });
+        });
+
+        // Professional Main Chart
+        const mainCtx = document.getElementById('mainChart').getContext('2d');
+        new Chart(mainCtx, {
+            type: 'line',
+            data: {
+                labels: ['8月', '9月', '10月', '11月', '12月', '1月'],
+                datasets: [{
+                    label: '實際營收',
+                    data: [1.2, 1.5, 1.8, 1.4, 2.1, 2.4],
+                    borderColor: '#3b82f6',
+                    backgroundColor: (context) => {
+                        const gradient = context.chart.ctx.createLinearGradient(0, 0, 0, 400);
+                        gradient.addColorStop(0, 'rgba(59, 130, 246, 0.2)');
+                        gradient.addColorStop(1, 'rgba(59, 130, 246, 0)');
+                        return gradient;
+                    },
+                    fill: true,
+                    tension: 0.4,
+                    borderWidth: 4,
+                    pointRadius: 0,
+                    pointHoverRadius: 6,
+                    pointHoverBackgroundColor: '#3b82f6',
+                    pointHoverBorderColor: '#fff',
+                    pointHoverBorderWidth: 3
+                }, {
+                    label: '預估成本',
+                    data: [0.8, 1.1, 1.2, 1.0, 1.5, 1.7],
+                    borderColor: '#e2e8f0',
+                    fill: false,
+                    tension: 0.4,
+                    borderWidth: 2,
+                    borderDash: [5, 5],
+                    pointRadius: 0
+                }]
+            },
+            options: {
+                responsive: true,
+                plugins: { legend: { display: false } },
+                scales: {
+                    y: { grid: { color: '#f1f5f9' }, ticks: { color: '#94a3b8', font: { size: 10, weight: 'bold' } }, border: { display: false } },
+                    x: { grid: { display: false }, ticks: { color: '#94a3b8', font: { size: 10, weight: 'bold' } } }
+                }
+            }
+        });
+
+        // Resource Distribution Doughnut
+        const resCtx = document.getElementById('resourceDoughnut').getContext('2d');
+        new Chart(resCtx, {
+            type: 'doughnut',
+            data: {
+                labels: ['施工', '測量', '待命', '其他'],
+                datasets: [{
+                    data: [12, 6, 4, 2],
+                    backgroundColor: ['#3b82f6', '#8b5cf6', '#10b981', '#f1f5f9'],
+                    borderWidth: 0,
+                    cutout: '80%'
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: { legend: { display: false } }
+            }
+        });
+    </script>
 </body>
 </html>
